@@ -131,3 +131,14 @@ merge_memes.py      Monthly text-meme merge script
   byte-stable while still rotating monthly.
 - Every detail page emits `Article`, `FAQPage`, `DefinedTerm`, and `BreadcrumbList`
   JSON-LD for SEO.
+
+## Notes for Windows / cross-platform installs
+
+- `node_modules` is **not** committed. After cloning, run `npm install` on your own
+  machine so npm fetches the native binaries for *your* platform (Rollup, esbuild,
+  sharp all ship platform-specific optional packages). A `node_modules` copied from
+  another OS (e.g. linux-arm64) will fail on Windows with
+  `Cannot find module @rollup/rollup-win32-x64-msvc` — just delete it and
+  `npm install` again; doing so also updates `package-lock.json` for your platform.
+- The site builds and deploys fully statically, so no platform-specific code is
+  baked into `dist/`; only the build toolchain cares about the host OS.
