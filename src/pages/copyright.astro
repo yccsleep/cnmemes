@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENT_UPDATED } from '../utils/site';
+
+const updated = CONTENT_UPDATED;
+---
+
+<Base
+  title="Image Credits & Copyright — CNMemes Chinese Meme Dictionary"
+  description="How CNMemes uses meme images for educational commentary, who owns them, and how rights holders can request credit or removal."
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Image Credits & Copyright",
+    "url": "https://cnmemes.com/copyright",
+    "about": { "@type": "Organization", "name": "CNMemes" },
+    "dateModified": updated
+  })}></script>
+
+  <div class="legal-wrap">
+    <div class="legal-hero">
+      <h1>Image Credits &amp; Copyright</h1>
+      <div class="legal-updated">Last updated: {updated}</div>
+    </div>
+
+    <div class="legal-body">
+
+      <div class="legal-section">
+        <h2>How we use images</h2>
+        <p>CNMemes is an educational, editorial dictionary of Chinese internet memes. The images in our <a href="/image-memes">image meme entries</a> — reaction faces, viral photos, screenshots, and meme templates — are displayed to identify, illustrate, and explain the cultural phenomenon each entry discusses. That is their only purpose on this site.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Who owns the images</h2>
+        <p>We do not claim ownership of any image shown on the Site. Images remain the property of their respective creators, studios, broadcasters, or subjects. Where an image features a recognizable person, the image is used solely to illustrate a meme format or widely reported cultural moment.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Copyright holders — credit or removal</h2>
+        <p>If you own or represent the rights to an image displayed on the Site and would like us to:</p>
+        <ul>
+          <li><strong>add a credit or attribution</strong> to your site or name, or</li>
+          <li><strong>remove the image</strong> from the Site,</li>
+        </ul>
+        <p>please email <a href="mailto:whycici@gmail.com">whycici@gmail.com</a> with the subject "Copyright request", a link to the relevant page (e.g. <code>/image-meme/slug</code>), and, where possible, evidence of ownership. We review requests promptly and action valid ones, usually within a few business days.</p>
+        <p>You can also use our <a href="/contact">contact page</a>.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Our original content</h2>
+        <p>All written entries, explanations, and site text are original to CNMemes. If you'd like to reproduce any of our text, please credit CNMemes and link back to the source page — see our <a href="/terms">Terms of Use</a>.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Why we don't host third-party links as attribution by default</h2>
+        <p>Meme images are almost always shared anonymously and spread across platforms before their origin can be traced; for that reason per-image credits are not always available. When an image's origin is known, we say so in the entry's origin story. If you know an attribution we're missing, tell us and we'll add it.</p>
+      </div>
+
+      <div class="legal-note">
+        This page is a notice of our practices and is not legal advice. We aim to comply with applicable copyright law, including its fair-use / fair-dealing provisions for commentary and education, and with takedown obligations where they apply.
+      </div>
+
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENT_UPDATED } from '../utils/site';
+
+const updated = CONTENT_UPDATED;
+---
+
+<Base
+  title="Privacy Policy — CNMemes Chinese Meme Dictionary"
+  description="How CNMemes.com handles your data: what we collect, how cookies, Google Analytics and Google AdSense are used, and your privacy rights."
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://cnmemes.com/privacy",
+    "about": { "@type": "Organization", "name": "CNMemes" },
+    "dateModified": updated
+  })}></script>
+
+  <div class="legal-wrap">
+    <div class="legal-hero">
+      <h1>Privacy Policy</h1>
+      <div class="legal-updated">Last updated: {updated}</div>
+    </div>
+
+    <div class="legal-body">
+
+      <div class="legal-section">
+        <h2>The short version</h2>
+        <p>CNMemes.com is a content website. We do not require accounts, and we do not collect your name, email address, or payment information. We do use standard analytics and advertising services (Google Analytics and Google AdSense) that place cookies and may collect anonymous usage data — exactly as most content sites do — and you can control or block those cookies in your browser at any time.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Information we collect</h2>
+        <p>We collect very little directly:</p>
+        <ul>
+          <li><strong>Usage analytics (aggregate):</strong> Google Analytics collects anonymous, aggregated statistics such as pages visited, approximate country, device type, and referring site. This data is not personally identifiable to us.</li>
+          <li><strong>Server logs:</strong> our hosting provider may record standard technical data (IP address, browser, timestamps) for security and reliability purposes.</li>
+          <li><strong>Contact submissions:</strong> if you email us, we receive whatever you choose to share in that email, and we use it only to respond to your message.</li>
+        </ul>
+        <p>We do not sell, rent, or trade any personal information, and we do not maintain user accounts or profiles.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Cookies and local storage</h2>
+        <p>Our site uses:</p>
+        <ul>
+          <li><strong>Essential storage:</strong> a local-storage flag that remembers your light/dark theme preference on your own device.</li>
+          <li><strong>Analytics cookies:</strong> Google Analytics sets small cookies (such as <code>_ga</code>) to measure site usage.</li>
+          <li><strong>Advertising cookies:</strong> Google AdSense and its partners (including Google's DoubleClick) may set cookies to serve and measure ads you see on the site, and to personalize ads based on your browsing and device in accordance with Google's policies.</li>
+        </ul>
+        <p>See our <a href="/cookies">Cookie Policy</a> for details, including how to manage or block them.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Third-party services</h2>
+        <p>The site loads content from these third-party services:</p>
+        <ul>
+          <li><strong>Google Analytics</strong> — usage measurement. Its privacy practices are governed by <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</li>
+          <li><strong>Google AdSense</strong> — advertising. Its cookie and data practices are governed by <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a> and the Google Ads personalization settings.</li>
+          <li><strong>Google Fonts</strong> — some display fonts are served by Google; this may transmit your IP address to Google in accordance with their <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>.</li>
+        </ul>
+        <p>Share buttons (X/Twitter, Reddit) only send data to those platforms when you click them.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Your rights</h2>
+        <p>Depending on where you live (for example under the GDPR in the EEA/UK or the CCPA in California), you may have the right to request access to, correction of, or deletion of personal data we hold about you, and to object to or restrict certain processing. Because we hold essentially no personal data, such requests are rarely applicable — but you are always welcome to contact us and we will address your request.</p>
+        <p>To control advertising cookies or opt out of personalized ads, you can use <a href="https://adssettings.google.com" rel="noopener">Google's Ads Settings</a> and the voluntary industry opt-out tools (such as <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>).</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Children's privacy</h2>
+        <p>CNMemes is not directed at children under 13, and we do not knowingly collect personal information from children. If you believe a child has provided us personal information, please contact us and we will delete it.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Changes to this policy</h2>
+        <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated "last updated" date.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Contact</h2>
+        <p>Questions or privacy requests: <a href="mailto:whycici@gmail.com">whycici@gmail.com</a>, or use our <a href="/contact">contact page</a>.</p>
+      </div>
+
+      <div class="legal-note">
+        This page is provided for general information and does not constitute legal advice. For a version tailored to your jurisdiction, consult a professional.
+      </div>
+
+    </div>
+  </div>
+</Base>

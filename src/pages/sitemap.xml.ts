@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE, sitemapEntries } from '../utils/site';
+import { SITE, sitemapEntries, CONTENT_UPDATED } from '../utils/site';
 
 const escapeXml = (value: string) =>
   value
@@ -10,7 +10,8 @@ const escapeXml = (value: string) =>
     .replace(/'/g, '&apos;');
 
 export const GET: APIRoute = () => {
-  const lastmod = new Date().toISOString().slice(0, 10);
+  // Stable "last content update" date — not the build date.
+  const lastmod = CONTENT_UPDATED;
   const urls = sitemapEntries()
     .map(
       entry =>

@@ -89,6 +89,7 @@ const breadcrumbSchema = {
               {meme.tags.map(t => <a href={`/tag/${t}`} class="tag tag-topic">{t}</a>)}
             </div>
             <div class="stars-display">{stars}</div>
+            <div class="im-credit-line"><a href="/copyright">Image credits &amp; takedown →</a></div>
           </div>
         </div>
       </div>
@@ -126,6 +127,13 @@ const breadcrumbSchema = {
         </div>
       </div>
 
+    </div>
+
+    <!-- Image copyright notice -->
+    <div class="legal-note" style="margin-top:36px;">
+      <strong>Image usage notice:</strong> the image above is shown for educational commentary and to identify the meme
+      format, and remains the property of its rights holder. We don't claim ownership. Want attribution or removal?
+      See our <a href="/copyright">Image Credits &amp; Copyright</a> page or <a href="/contact">contact us</a>.
     </div>
 
     <!-- Share -->
@@ -239,6 +247,8 @@ const breadcrumbSchema = {
 .im-meta-block { display: flex; flex-direction: column; gap: 8px; }
 .im-meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .stars-display { font-size: 14px; color: #f0a500; letter-spacing: 1px; }
+.im-credit-line { font-size: 12px; color: var(--text-muted); }
+.im-credit-line a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Content column */
 .im-title {

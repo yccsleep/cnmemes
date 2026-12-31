@@ -4,6 +4,7 @@ import MemeCard from '../../components/MemeCard.astro';
 import memes from '../../data/memes.json';
 import platforms from '../../data/platforms.json';
 import { seededShuffle } from '../../utils/shuffle';
+import { CONTENT_UPDATED } from '../../utils/site';
 
 export function getStaticPaths() {
   return memes.map(m => ({
@@ -110,7 +111,7 @@ if (meme.origin_story) {
 
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqItems };
 const isoDate = `${meme.year}-01-01`;
-	const lastModified = new Date().toISOString().split("T")[0];
+const lastModified = CONTENT_UPDATED;
 const definedTermSchema = {
   "@context": "https://schema.org",
   "@type": "DefinedTerm",
@@ -132,7 +133,7 @@ const articleSchema = {
   "headline": pageTitle,
   "description": pageDesc,
   "url": `https://cnmemes.com/meme/${meme.slug}`,
-  "datePublished": isoDate,
+  "datePublished": lastModified,
   "dateModified": lastModified,
   "author": {
     "@type": "Organization",
@@ -200,6 +201,9 @@ const breadcrumbSchema = {
         )}
         <span class="stars-display" title={`Popularity: ${meme.popularity}/5`}>{'★'.repeat(meme.popularity)}{'☆'.repeat(5-meme.popularity)}</span>
         {meme.tags.map(t => <a href={`/tag/${t}`} class="tag tag-topic">{t}</a>)}
+      </div>
+      <div class="byline">
+        By the <a href="/about">CNMemes editorial team</a> · Last updated {lastModified}
       </div>
     </div>
 

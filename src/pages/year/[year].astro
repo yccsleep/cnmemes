@@ -66,6 +66,16 @@ const collectionSchema = {
   }))
 };
 
+// Editorial intro per era/year (adds context so hub pages are never bare link lists)
+const eraIntro: Record<number, string> = {
+  2004: `The internet in China was still a small, desktop-bound world in the early 2000s: dial-up BBS forums, early QQ rooms, and text-based web portals. The memes of this era are simple, character-driven, and often impenetrable to outsiders — yet they planted the seeds of everything that followed. These ${yearMemes.length} entries from 2000–2004 show where Chinese internet language began.`,
+  2009: `Between 2005 and 2009, Chinese internet culture found its voice: BBS humor matured, the first viral videos spread, and photo memes were born using the image editors of the day. This is the era of 草泥马, 贾君鹏, and the archetypal reaction images that Chinese netizens still reach for. ${yearMemes.length} memes from this era are collected here.`,
+  2014: `2010–2014 was a golden age of Chinese internet meme-making: Weibo rose to dominance, the first generation of social-native slang appeared, and censorship jokes found their encrypted vocabulary. These ${yearMemes.length} memes chart the transition from forum culture to the social-media era.`,
+};
+
+const yearTags = [...new Set(yearMemes.flatMap(m => m.tags))].slice(0, 8);
+const introParagraph = eraIntro[year] || `Every meme below was born or peaked in ${displayLabel} — the ${yearMemes.length} entries on this page are explained in English with origin stories, cultural context, and usage examples, and they're ordered by year and popularity. Notable topics in this period include ${yearTags.join(', ') || 'everyday internet culture'}.`;
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -89,6 +99,11 @@ const breadcrumbSchema = {
   </section>
 
   <div class="container">
+    <!-- Era introduction -->
+    <div class="tag-intro">
+      <p>{introParagraph}</p>
+    </div>
+
     <!-- Deduplicated year pills -->
     <div class="year-pills">
       <a href="/" class="year-pill">All</a>

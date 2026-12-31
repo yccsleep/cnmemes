@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENT_UPDATED } from '../utils/site';
+
+const updated = CONTENT_UPDATED;
+---
+
+<Base
+  title="Cookie Policy — CNMemes Chinese Meme Dictionary"
+  description="The cookies and similar technologies used on CNMemes.com, including Google Analytics and Google AdSense, and how to manage them."
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://cnmemes.com/cookies",
+    "about": { "@type": "Organization", "name": "CNMemes" },
+    "dateModified": updated
+  })}></script>
+
+  <div class="legal-wrap">
+    <div class="legal-hero">
+      <h1>Cookie Policy</h1>
+      <div class="legal-updated">Last updated: {updated}</div>
+    </div>
+
+    <div class="legal-body">
+
+      <div class="legal-section">
+        <h2>What are cookies?</h2>
+        <p>Cookies are small text files stored on your device by your browser when you visit a website. They help sites remember information about your visit. Our site also uses your browser's local storage for the same class of purposes. We use the word "cookies" below to cover both.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Cookies we use</h2>
+        <h3>Essential / preference storage</h3>
+        <p>We store your light/dark theme preference in your browser's local storage. This is stored only on your own device and is not sent to our servers.</p>
+        <h3>Analytics (Google Analytics)</h3>
+        <p>We use Google Analytics to understand how the Site is used — which pages are popular, where visitors come from, and what devices they use. Google Analytics places cookies such as <code>_ga</code> and <code>_gid</code>. This information is aggregated and anonymous.</p>
+        <h3>Advertising (Google AdSense)</h3>
+        <p>We display advertising served by Google AdSense. Google and its partners use advertising cookies — including cookies from Google's DoubleClick product — to build a profile of your interests and show you more relevant ads on this and other websites, and to measure ad performance. This includes the ability to show personalized or non-personalized ads depending on your settings and region.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Managing cookies</h2>
+        <ul>
+          <li><strong>Browser settings:</strong> most browsers let you view, block, or delete cookies through their settings (commonly under Privacy &amp; Security). Blocking all cookies may affect site functionality.</li>
+          <li><strong>Google advertising:</strong> you can control personalized ads and opt out of Google's advertising cookies at <a href="https://adssettings.google.com" rel="noopener">Google's Ads Settings</a>, and through industry opt-out tools such as <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info/choices</a> (US), <a href="https://www.youronlinechoices.eu" rel="noopener">youronlinechoices.eu</a> (EU), or <a href="https://youradchoices.ca" rel="noopener">youradchoices.ca</a> (Canada).</li>
+          <li><strong>Google Analytics:</strong> you can install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a> to prevent analytics collection.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>Consent</h2>
+        <p>Where required by law (in particular in the EEA, UK, and regions with similar rules), advertising and analytics cookies are only set after we present you with a consent choice, and you can change that choice at any time. Non-essential cookies are never required to read the Site.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Changes</h2>
+        <p>We may update this Cookie Policy from time to time. Changes will be posted on this page with an updated date.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Contact</h2>
+        <p>Questions about cookies: <a href="mailto:whycici@gmail.com">whycici@gmail.com</a> or via our <a href="/contact">contact page</a>.</p>
+      </div>
+
+    </div>
+  </div>
+</Base>

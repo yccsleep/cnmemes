@@ -57,8 +57,7 @@ const schema = {
             <h2>{y}</h2>
             <span class="year-count">{byYear[y].length} memes</span>
           </div>
-          <div class="im-grid">
-            {byYear[y].map(m => (
+          <div class="im-grid">            {byYear[y].map(m => (
               <ImageMemeCard
                 slug={m.slug}
                 chinese_name={m.chinese_name}
@@ -75,6 +74,13 @@ const schema = {
         </div>
       );
     })}
+
+    <!-- Image usage notice -->
+    <div class="legal-note" style="margin-top:8px;">
+      <strong>Image usage notice:</strong> the images on this page are shown for educational commentary and to identify
+      each meme format. They remain the property of their respective rights holders — CNMemes does not claim ownership.
+      To request attribution or removal, see our <a href="/copyright">Image Credits &amp; Copyright</a> page.
+    </div>
 
   </div>
 <script define:vars={{ sorted }}>
